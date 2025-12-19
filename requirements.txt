@@ -1,6 +1,12 @@
 onecode
-OpenGeode-IO
+OpenGeode-core
+OpenGeode-Geosciences
 OpenGeode-GeosciencesIO
 OpenGeode-Inspector
-Geode-Simplex
+OpenGeode-IO
+Geode-Background
+Geode-Common
+Geode-Conversion
 Geode-Explicit
+Geode-Numerics
+Geode-Simplex
