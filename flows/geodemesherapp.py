@@ -8,7 +8,7 @@
 # Remember: everything is gonna be ok in the end: if it's not ok, it's not the end.
 # Alternatively, ask for help at https://github.com/deeplime-io/onecode/issues
 
-import onecode
+from onecode import Logger, file_input, file_output
 
 import opengeode as og
 import opengeode_geosciences as ogg
@@ -20,18 +20,6 @@ import geode_common as common
 import geode_simplex as simplex
 
 import os
-
-def input(path):
-  return os.path.join("data/",path) 
-
-def create_folder_if_does_not_exists(path):
-  if( not os.path.isdir(path)):
-    os.makedirs(path)
-
-def output(path):
-  result_path = "data/outputs/geodemesherapp"
-  create_folder_if_does_not_exists(result_path)
-  return os.path.join(result_path,path)
 
 def create_surface_from_orbital_points(points):
     surface = og.PolygonalSurface3D.create()
@@ -84,7 +72,7 @@ def create_surface_property1d(surface, p_name, p_value):
         property.set_value(pol_id,p_value)
 
 def run():
-    onecode.Logger.info(
+    Logger.info(
         """
         #####################################################################
         ###> Hello from GeodeMesherApp!
@@ -94,17 +82,21 @@ def run():
     )
     
     # User inputs: surface name
-    files = [
-        "Triangle_mesh_21.ts",
-        "Triangle_mesh_23.ts",
-        "Triangle_mesh_24.ts",
-    ]
+    files = file_input(
+       'Triangles Meshes',
+        [
+            "Triangle_mesh_21.ts",
+            "Triangle_mesh_23.ts",
+            "Triangle_mesh_24.ts",
+        ],
+        multiple=True,
+    )
     # User inputs: VOI extremities
     min_pt = og.Point3D([1049400, 6874006.57676381, -3000.00000000008])
     max_pt = og.Point3D([1053316.74867152, 6879400, 200.000000000368])
 
     # load surfaces
-    ts_array = [og.load_triangulated_surface3D(input(f)) for f in files]
+    ts_array = [og.load_triangulated_surface3D(f) for f in files]
 
     # Define VOI
     bbox = og.BoundingBox3D()
@@ -143,6 +135,6 @@ def run():
         value = value+1
 
     # export meshed brep and attributs
-    og.save_brep(brep_meshed,output("amade_brep_meshed_with_attributs.vtm"))
-    og.save_brep(brep_meshed,output("amade_brep_meshed_with_attributs.og_brep"))
-    og.save_brep(brep_meshed,output("amade_brep_meshed_with_attributs.msh"))
+    og.save_brep(brep_meshed, file_output("vtm", "geomamade_brep_meshed_with_attributs.vtm", make_path=True))
+    og.save_brep(brep_meshed, file_output("og_brep", "amade_brep_meshed_with_attributs.og_brep", make_path=True))
+    og.save_brep(brep_meshed, file_output("msh", "amade_brep_meshed_with_attributs.msh", make_path=True))
