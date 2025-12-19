@@ -1,0 +1,6 @@
+onecode
+OpenGeode-IO
+OpenGeode-GeosciencesIO
+OpenGeode-Inspector
+Geode-Simplex
+Geode-Explicit
